@@ -2,9 +2,70 @@ import { useState } from 'react'
 import Bunny from './components/Bunny.jsx'
 import Cake from './components/Cake.jsx'
 import Confetti from './components/Confetti.jsx'
+import MusicPlayer from './components/MusicPlayer.jsx'
 import Reveal from './components/Reveal.jsx'
 import Sparkles from './components/Sparkles.jsx'
-import TulipField from './components/TulipField.jsx'
+
+const PLAYLIST_URL =
+  'https://music.youtube.com/playlist?list=PLfuKWp2uYjO4&si=0Iy7r50VWDPEDH38&drli=1'
+
+const marqueeItems = [
+  'Welcome to the Magic Shop',
+  'So show me, I\u2019ll show you',
+  'Lágrimas \u2192 sonrisas',
+  'Un deseo en cada frasco',
+  'BORAHAE',
+  'Abierto solo para Decsy',
+]
+
+const tracks = [
+  {
+    number: '01',
+    title: 'Dynamite',
+    tag: 'para encender la noche',
+    text: 'La que prende la fiesta desde el primer segundo. Hoy el mundo brilla un poquito más, y tú también.',
+    line: 'light it up like dynamite',
+  },
+  {
+    number: '02',
+    title: 'Epiphany',
+    tag: 'para quererte primero',
+    text: 'Un recordatorio suave de que la persona que más tienes que amar en este mundo eres tú. Alma preciosa.',
+    line: 'I\u2019m the one I should love',
+  },
+  {
+    number: '03',
+    title: 'Come Over',
+    tag: 'para quedarse',
+    text: 'Un plan sin excusas: venir, sentarse un rato y no querer irse. La tienda tiene sitio para ti en el mostrador.',
+    line: 'ven, quédate un rato más',
+  },
+  {
+    number: '04',
+    title: 'Super Tuna',
+    tag: 'para reír sin motivo',
+    text: 'Porque la magia también es caos feliz. Aquí caben las carcajadas, aunque no tengan ningún sentido.',
+    line: 'tuna, tuna, tuna',
+  },
+  {
+    number: '05',
+    title: 'Your Eyes Tell',
+    tag: 'para los días grises',
+    text: 'Para cuando sobran las palabras. Basta con mirarte para saber que todo va a estar bien.',
+    line: 'your eyes tell',
+  },
+]
+
+function StarIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M10 2.8c.6 4.6 2.6 6.6 7.2 7.2-4.6.6-6.6 2.6-7.2 7.2-.6-4.6-2.6-6.6-7.2-7.2 4.6-.6 6.6-2.6 7.2-7.2Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
 
 function HeartIcon({ className = '' }) {
   return (
@@ -27,10 +88,12 @@ function ArrowIcon() {
   )
 }
 
-function StarIcon() {
+function NoteIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M10 2.8c.6 4.6 2.6 6.6 7.2 7.2-4.6.6-6.6 2.6-7.2 7.2-.6-4.6-2.6-6.6-7.2-7.2 4.6-.6 6.6-2.6 7.2-7.2Z" fill="currentColor" />
+      <path d="M7.4 14.6V5.2l7.4-1.7v9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="5.2" cy="15.4" rx="2.4" ry="1.9" fill="currentColor" />
+      <ellipse cx="12.6" cy="13.4" rx="2.4" ry="1.9" fill="currentColor" />
     </svg>
   )
 }
@@ -56,15 +119,6 @@ function ResetIcon() {
   )
 }
 
-const marqueeItems = [
-  'Feliz cumpleaños, Decsy',
-  'BORAHAE',
-  'BTS · 7',
-  'Tulipanes morados',
-  'Jungkook bias',
-  'Un día para brillar',
-]
-
 export default function App() {
   const [wishMade, setWishMade] = useState(false)
   const [confettiBurst, setConfettiBurst] = useState(0)
@@ -80,130 +134,116 @@ export default function App() {
   }
 
   return (
-    <div className="page" id="inicio">
+    <div className="ms-page" id="inicio">
       <div className="aurora" aria-hidden="true">
         <span className="aurora__orb aurora__orb--one" />
         <span className="aurora__orb aurora__orb--two" />
         <span className="aurora__orb aurora__orb--three" />
       </div>
       <Sparkles />
-      <TulipField />
 
-      <header className="topbar">
-        <a className="brand" href="#inicio" aria-label="Volver al inicio">
-          <span className="brand__mark">D</span>
-          <span className="brand__text">
-            para Decsy
-            <small>feliz cumpleaños</small>
+      <header className="ms-header">
+        <a className="ms-brand" href="#inicio" aria-label="Volver al inicio de la Magic Shop">
+          <span className="ms-brand__mark">
+            <StarIcon />
+          </span>
+          <span className="ms-brand__text">
+            Magic Shop
+            <small>para Decsy</small>
           </span>
         </a>
 
-        <nav className="topbar__nav" aria-label="Navegación principal">
-          <a href="#carta">Carta</a>
+        <nav className="ms-nav" aria-label="Navegación principal">
+          <a href="#carta">Tienda</a>
+          <a href="#playlist">Playlist</a>
           <a href="#deseo">Deseo</a>
         </nav>
 
-        <span className="topbar__pill">
-          <span />
-          BORAHAE
+        <span className="ms-header__pill">
+          <i />
+          abierto
         </span>
       </header>
 
       <main>
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero__grid">
-            <div className="hero__copy">
-              <div className="eyebrow hero__eyebrow">
+        <section className="ms-hero" aria-labelledby="hero-title">
+          <div className="ms-hero__grid">
+            <div className="ms-hero__copy">
+              <span className="ms-eyebrow">
                 <StarIcon />
-                Un día hecho para celebrarte
-              </div>
+                Welcome to the Magic Shop
+              </span>
 
-              <h1 className="hero__title" id="hero-title">
-                <span className="hero__kicker">Feliz cumpleaños,</span>
-                <span className="hero__name-row">
-                  <span className="hero__name">Decsy</span>
-                  <span className="hero__title-heart" aria-hidden="true">
-                    <HeartIcon />
-                  </span>
-                </span>
+              <h1 className="ms-hero__title" id="hero-title">
+                <span className="ms-hero__kick">Feliz cumpleaños,</span>
+                <span className="ms-hero__name">Decsy</span>
               </h1>
 
-              <p className="hero__lead">
-                Hoy el mundo amanece un poquito más morado. Preparé este rincón con tulipanes, estrellas y una carta
-                que llevaba tiempo queriendo escribirte.
+              <p className="ms-hero__lead">
+                Hoy abrí una tienda hecha solo para ti. Aquí las lágrimas se cambian por sonrisas y los deseos se
+                guardan en frascos de luz. Pasa, que la magia ya empezó.
               </p>
 
-              <div className="hero__actions">
-                <a className="button button--primary" href="#carta">
-                  Abrir mi carta
+              <div className="ms-hero__actions">
+                <a className="ms-button ms-button--primary" href="#carta">
+                  Entrar a la tienda
                   <ArrowIcon />
                 </a>
-                <a className="button button--ghost" href="#deseo">
-                  <StarIcon />
-                  Pedir un deseo
+                <a className="ms-button ms-button--ghost" href="#playlist">
+                  <NoteIcon />
+                  Ver la playlist
                 </a>
               </div>
 
-              <div className="hero__meta" aria-label="Detalles de la sorpresa">
-                <span className="chip">
-                  <span className="chip__dot" />
-                  BTS <sup>7</sup>
-                </span>
-                <span className="chip">Jungkook bias</span>
-                <span className="chip">Morado forever</span>
+              <div className="ms-hero__chips" aria-label="Detalles de la sorpresa">
+                <span>BTS <sup>7</sup></span>
+                <span>borahae</span>
+                <span>so show me</span>
               </div>
             </div>
 
-            <div className="hero__visual">
-              <span className="hero__ring hero__ring--one" aria-hidden="true" />
-              <span className="hero__ring hero__ring--two" aria-hidden="true" />
+            <div className="ms-shop">
+              <span className="ms-shop__glow" aria-hidden="true" />
+              <span className="ms-shop__ring" aria-hidden="true" />
+              <span className="ms-shop__ring ms-shop__ring--two" aria-hidden="true" />
 
-              <article className="bias-card" aria-label="Tarjeta inspirada en Jeon Jungkook">
-                <div className="bias-card__top">
-                  <span className="bias-card__label">THE BIAS · 07</span>
-                  <span className="bias-card__korean">보라해</span>
-                </div>
-
-                <div className="bias-card__portrait">
-                  <span className="bias-card__monogram" aria-hidden="true">
-                    JK
+              <article className="ms-window" aria-label="Escaparate de la Magic Shop">
+                <div className="ms-window__top">
+                  <span className="ms-window__sign">Magic Shop</span>
+                  <span className="ms-window__open">
+                    <i />
+                    open
                   </span>
-                  <span className="bias-card__sparkle bias-card__sparkle--one" aria-hidden="true">✦</span>
-                  <span className="bias-card__sparkle bias-card__sparkle--two" aria-hidden="true">✦</span>
+                </div>
+
+                <div className="ms-window__stage">
                   <Bunny />
+                  <span className="ms-window__tag ms-window__tag--one">1 sonrisa</span>
+                  <span className="ms-window__tag ms-window__tag--two">deseos ✦</span>
+                  <span className="ms-window__bottle ms-window__bottle--one" aria-hidden="true">✦</span>
+                  <span className="ms-window__bottle ms-window__bottle--two" aria-hidden="true">✧</span>
                 </div>
 
-                <div className="bias-card__bottom">
-                  <div>
-                    <span className="bias-card__role">BUNNY · MAIN VOCAL</span>
-                    <strong className="bias-card__name">Jeon Jungkook</strong>
-                  </div>
-                  <span className="bias-card__borahae">borahae</span>
+                <div className="ms-window__bottom">
+                  <span>lágrimas</span>
+                  <span className="ms-window__arrow">→</span>
+                  <span>sonrisas</span>
                 </div>
-
-                <span className="bias-card__sticker">BIAS SUPREMO</span>
               </article>
 
-              <span className="float-note float-note--one">EUPHORIA EN REPEAT</span>
-              <span className="float-note float-note--two">modo fan: activado</span>
-              <span className="hero__badge">hecho para Decsy</span>
+              <span className="ms-ticket">admit one · para Decsy</span>
             </div>
-          </div>
-
-          <div className="hero__scroll" aria-hidden="true">
-            <span>Desliza para descubrir</span>
-            <span className="hero__scroll-line" />
           </div>
         </section>
 
-        <div className="marquee" aria-hidden="true">
-          <div className="marquee__track">
+        <div className="ms-marquee" aria-hidden="true">
+          <div className="ms-marquee__track">
             {[0, 1].map((copy) => (
-              <div className="marquee__group" key={copy}>
-                {marqueeItems.map((item, index) => (
-                  <span className={`marquee__item ${index % 3 === 1 ? 'marquee__item--outline' : ''}`} key={`${copy}-${item}`}>
+              <div className="ms-marquee__group" key={copy}>
+                {marqueeItems.map((item) => (
+                  <span className="ms-marquee__item" key={`${copy}-${item}`}>
                     {item}
-                    <span className="marquee__star">✦</span>
+                    <span className="ms-marquee__star">✦</span>
                   </span>
                 ))}
               </div>
@@ -211,114 +251,183 @@ export default function App() {
           </div>
         </div>
 
-        <section className="section letter-section" id="carta">
-          <Reveal className="letter-intro">
-            <div className="eyebrow">
-              <StarIcon />
-              Carta abierta
+        <section className="ms-pass" aria-label="Tu entrada a la tienda">
+          <Reveal className="ms-pass__ticket">
+            <div className="ms-pass__side">Magic Shop</div>
+            <div className="ms-pass__body">
+              <span className="ms-pass__kicker">Admit one</span>
+              <strong>Entrada válida por un deseo</strong>
+              <span className="ms-pass__meta">Para: Decsy · Válida: hoy y siempre</span>
             </div>
-            <h2 className="section-title">
-              Un pedacito de todo
+            <div className="ms-pass__stub">
+              <span>✦</span>
+              <span>BTS</span>
+            </div>
+          </Reveal>
+        </section>
+
+        <section className="ms-section ms-letter" id="carta">
+          <Reveal className="ms-letter__intro">
+            <span className="ms-eyebrow">
+              <StarIcon />
+              La carta del tendero
+            </span>
+            <h2 className="ms-title">
+              Todo lo bonito
               <br />
-              <em>lo bonito que mereces.</em>
+              <em>se guarda aquí.</em>
             </h2>
-            <p className="letter-intro__text">
-              Esta página no cabe en una caja, así que la llené de tulipanes, estrellas y palabras que se quedan
-              cortas. Ponte cómoda, imagine que suena tu canción favorita y quédate un ratito.
+            <p className="ms-lead">
+              Bienvenida a mi tienda. No vendo nada: solo cambio lágrimas por sonrisas, guardo deseos en frascos de luz
+              y dejo la puerta abierta para los días en que necesites un lugar donde no tengas que ser perfecta.
             </p>
 
-            <div className="aside-quote">
-              <span className="aside-quote__mark">“</span>
-              <p>Hay personas que llegan como una canción favorita: sin avisar, y de pronto todo suena mejor.</p>
-              <span className="aside-quote__caption">TÚ, SIEMPRE TÚ</span>
+            <div className="ms-quote">
+              <span className="ms-quote__mark">“</span>
+              <p>You gave me the best of me, so you&apos;ll give you the best of you.</p>
+              <span className="ms-quote__caption">MAGIC SHOP · BTS</span>
             </div>
 
-            <div className="wish-chips" aria-label="Mis deseos para ti">
-              <span className="wish-chip">más risas</span>
-              <span className="wish-chip">más música</span>
-              <span className="wish-chip">más tulipanes</span>
-              <span className="wish-chip">más morado</span>
+            <div className="ms-chips" aria-label="Frases de la tienda">
+              <span>so show me</span>
+              <span>I&apos;ll show you</span>
+              <span>borahae</span>
+              <span>magia para ti</span>
             </div>
           </Reveal>
 
-          <Reveal className="letter-wrap" delay={140}>
-            <article className="letter">
-              <div className="letter__header">
-                <span className="letter__monogram">D</span>
-                <div className="letter__heading">
-                  <span className="letter__meta">PARA DECSY</span>
-                  <span className="letter__meta letter__meta--soft">CON TODO MI CARIÑO</span>
+          <Reveal className="ms-letter__wrap" delay={140}>
+            <article className="ms-paper">
+              <div className="ms-paper__header">
+                <span className="ms-paper__monogram">D</span>
+                <div className="ms-paper__heading">
+                  <span>PARA DECSY</span>
+                  <span className="ms-paper__soft">CON TODO MI CARIÑO</span>
                 </div>
-                <span className="letter__heart">
+                <span className="ms-paper__heart">
                   <HeartIcon />
                 </span>
               </div>
 
-              <div className="letter__body">
-                <p className="letter__hello">Decsy,</p>
+              <div className="ms-paper__body">
+                <p className="ms-paper__hello">Decsy,</p>
                 <p>
-                  Si pudiera envolver todo lo que te deseo, no alcanzaría el papel. Así que empecé por lo esencial:
-                  deseo que seas muy, muy feliz.
+                  Bienvenida a la Magic Shop. Si hoy te sientes invencible, quédate. Si hoy te sientes cansada,
+                  también. La tienda está abierta justo para los días en que necesitas un lugar donde no tengas que ser
+                  perfecta.
                 </p>
                 <p>
-                  Deseo que este nuevo año te encuentre riendo fuerte, soñando en grande y rodeada de gente que te
-                  quiera bien. Que nunca te falten tulipanes morados, canciones que te ericen la piel ni días que se
-                  sientan como tu parte favorita de una canción de BTS.
+                  Gracias por ser de esas personas que aparecen como un truco de magia: sin ruido, y de pronto todo
+                  tiene más sentido. Gracias por tu risa, por tus locuras y por recordarme que el mejor truco de todos
+                  es quererse bien.
                 </p>
                 <p>
-                  Y si algún día se pone gris, recuerda esto: eres valiente, eres luz y eres muchísimo más de lo que a
-                  veces crees. No tienes que ser perfecta para ser absolutamente increíble.
+                  Deseo que este año te encuentre riendo fuerte, soñando en grande y rodeada de gente que te quiera
+                  bien. Que nunca te falten canciones que te ericen la piel ni días que se sientan como tu parte
+                  favorita de una canción de BTS.
                 </p>
                 <p>
-                  Hoy sopla las velas, pide un deseo enorme y déjate querer. Porque celebrarte es mi plan favorito.
+                  Así que cierra los ojos un segundo, pide algo enorme y recuerda la frase que nos gusta: muéstrame, y
+                  yo te muestro.
                 </p>
-                <p className="letter__wish">Feliz cumpleaños, Decsy.</p>
+                <p className="ms-paper__wish">Feliz cumpleaños, Decsy.</p>
               </div>
 
-              <div className="letter__footer">
-                <div className="letter__signature">
+              <div className="ms-paper__footer">
+                <div className="ms-paper__signature">
                   Con todo mi cariño,
                   <span>BORAHAE</span>
                 </div>
-                <div className="letter__seal" aria-label="Sello con una D y un corazón">
+                <div className="ms-paper__seal" aria-label="Sello con una D y un corazón">
                   <span>D</span>
                   <HeartIcon />
                 </div>
               </div>
 
-              <span className="letter__corner" aria-hidden="true">✦</span>
+              <span className="ms-paper__corner" aria-hidden="true">✦</span>
             </article>
           </Reveal>
         </section>
 
-        <section className="section wish-section" id="deseo">
-          <Reveal className="wish-panel">
-            <div className="wish-copy">
-              <div className="eyebrow">
+        <section className="ms-section ms-store" id="playlist">
+          <Reveal className="ms-store__head">
+            <span className="ms-eyebrow">
+              <NoteIcon />
+              El estante de canciones
+            </span>
+            <h2 className="ms-title">
+              Cinco temas,
+              <br />
+              <em>un truco de magia.</em>
+            </h2>
+            <p className="ms-lead">
+              Esta es la banda sonora de la tienda: Dynamite, Epiphany, Come Over, Super Tuna y Your Eyes Tell. Cada una
+              guarda un pedacito de lo que quiero desearte.
+            </p>
+          </Reveal>
+
+          <div className="ms-tracks">
+            {tracks.map((track, index) => (
+              <Reveal className="ms-track" delay={index * 70} key={track.title}>
+                <span className="ms-track__num">{track.number}</span>
+                <div className="ms-track__body">
+                  <span className="ms-track__tag">{track.tag}</span>
+                  <h3 className="ms-track__title">{track.title}</h3>
+                  <p className="ms-track__text">{track.text}</p>
+                  <span className="ms-track__line">“{track.line}”</span>
+                </div>
+                <span className="ms-track__note" aria-hidden="true">♪</span>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="ms-store__cta" delay={120}>
+            <a
+              className="ms-button ms-button--primary"
+              href={PLAYLIST_URL}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Abrir la playlist en YouTube Music
+              <ArrowIcon />
+            </a>
+          </Reveal>
+        </section>
+
+        <section className="ms-section ms-wish" id="deseo">
+          <Reveal className="ms-wish__panel">
+            <div className="ms-wish__copy">
+              <span className="ms-eyebrow">
                 <StarIcon />
                 Cierra los ojos
-              </div>
-              <h2 className="section-title">
-                Sopla las velas,
+              </span>
+              <h2 className="ms-title">
+                Pide tu deseo,
                 <br />
                 <em>Decsy.</em>
               </h2>
-              <p className="wish-copy__text">
+              <p className="ms-lead">
                 Tres velitas, un deseo enorme y todo el morado del mundo. Cuando estés lista, pide algo que te haga
-                sonreír solo de pensarlo.
+                sonreír solo de pensarlo. La tienda se encarga del resto.
               </p>
 
-              <button className={`wish-button ${wishMade ? 'wish-button--again' : ''}`} type="button" onClick={handleWish}>
+              <button
+                className={`ms-wish__button ${wishMade ? 'ms-wish__button--again' : ''}`}
+                type="button"
+                onClick={handleWish}
+              >
                 {wishMade ? <ResetIcon /> : <FlameIcon />}
                 {wishMade ? 'Encender otra vez' : 'Soplar las velas'}
               </button>
 
-              <p className="wish-status" aria-live="polite">
-                {wishMade ? 'Deseo concedido. Ojalá se cumpla hasta el concierto de BTS.' : 'Las velitas están encendidas. Pide algo bonito.'}
+              <p className="ms-wish__status" aria-live="polite">
+                {wishMade
+                  ? 'Deseo concedido. Ojalá se cumpla antes del próximo comeback.'
+                  : 'Las velitas están encendidas. Pide algo bonito.'}
               </p>
 
-              <div className={`wish-reveal ${wishMade ? 'wish-reveal--visible' : ''}`} aria-live="polite">
-                <span className="wish-reveal__star">✦</span>
+              <div className={`ms-wish__reveal ${wishMade ? 'ms-wish__reveal--visible' : ''}`} aria-live="polite">
+                <span className="ms-wish__reveal-star">✦</span>
                 <p>
                   Que este año te traiga más risas que canciones en tu playlist, más flores que días grises y todo lo
                   bonito que mereces. Y sí, también un concierto de BTS.
@@ -326,43 +435,45 @@ export default function App() {
               </div>
             </div>
 
-            <div className="wish-cake">
-              <span className="wish-cake__halo" aria-hidden="true" />
+            <div className="ms-wish__cake">
+              <span className="ms-wish__halo" aria-hidden="true" />
               <Cake isBlown={wishMade} />
-              <span className="wish-cake__caption">three candles · one big wish</span>
+              <span className="ms-wish__caption">three candles · one wish</span>
             </div>
           </Reveal>
         </section>
 
-        <section className="outro" aria-labelledby="outro-title">
-          <Reveal className="outro__inner">
-            <span className="outro__star" aria-hidden="true">✦</span>
-            <p className="eyebrow">Y ahora, el final más bonito</p>
-            <h2 className="outro__title" id="outro-title">
+        <section className="ms-outro" aria-labelledby="outro-title">
+          <Reveal className="ms-outro__inner">
+            <span className="ms-outro__star" aria-hidden="true">✦</span>
+            <p className="ms-eyebrow">La tienda nunca cierra del todo</p>
+            <h2 className="ms-outro__title" id="outro-title">
               <span>Feliz cumpleaños,</span>
               Decsy
             </h2>
-            <p className="outro__text">
-              Que nunca te falten canciones bonitas, tulipanes morados ni personas que te quieran bien. El mundo es
-              mucho más divertido contigo en él.
+            <p className="ms-outro__text">
+              Que nunca te falten canciones bonitas, tulipanes morados ni personas que te quieran bien. Vuelve cuando
+              quieras: aquí siempre habrá un frasco de luz con tu nombre.
             </p>
-            <a className="button button--ghost outro__button" href="#inicio">
-              Volver a empezar
+            <p className="ms-outro__quote">“So show me, I&apos;ll show you.”</p>
+            <a className="ms-button ms-button--ghost ms-outro__button" href="#inicio">
+              Volver a entrar
               <ArrowIcon />
             </a>
-            <div className="outro__signature">
-              <span>BTS</span> <sup>7</sup> <span className="outro__dot">·</span> BORAHAE
+            <div className="ms-outro__sign">
+              <span>BTS</span> <sup>7</sup> <span className="ms-outro__dot">·</span> BORAHAE
             </div>
           </Reveal>
         </section>
       </main>
 
-      <footer className="footer">
-        <span>Hecho con cariño, tulipanes y un poquito de morado.</span>
+      <footer className="ms-footer">
+        <span>Hecho con cariño, magia y un poquito de morado.</span>
         <span>para Decsy · {new Date().getFullYear()}</span>
       </footer>
 
       <Confetti burst={confettiBurst} />
+      <MusicPlayer />
     </div>
   )
 }
