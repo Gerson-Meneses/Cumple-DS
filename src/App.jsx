@@ -20,6 +20,7 @@ const marqueeItems = [
 
 const tracks = [
   {
+    initial: 'D',
     number: '01',
     title: 'Dynamite',
     tag: 'para encender la noche',
@@ -27,6 +28,7 @@ const tracks = [
     line: 'light it up like dynamite',
   },
   {
+    initial: 'E',
     number: '02',
     title: 'Epiphany',
     tag: 'para quererte primero',
@@ -34,6 +36,7 @@ const tracks = [
     line: 'I\u2019m the one I should love',
   },
   {
+    initial: 'C',
     number: '03',
     title: 'Come Over',
     tag: 'para quedarse',
@@ -41,6 +44,7 @@ const tracks = [
     line: 'ven, quédate un rato más',
   },
   {
+    initial: 'S',
     number: '04',
     title: 'Super Tuna',
     tag: 'para reír sin motivo',
@@ -48,6 +52,7 @@ const tracks = [
     line: 'tuna, tuna, tuna',
   },
   {
+    initial: 'Y',
     number: '05',
     title: 'Your Eyes Tell',
     tag: 'para los días grises',
@@ -180,13 +185,13 @@ export default function App() {
               </h1>
 
               <p className="ms-hero__lead">
-                Hoy abrí una tienda hecha solo para ti. Aquí las lágrimas se cambian por sonrisas y los deseos se
+                Hoy hice esto para ti. Aquí las lágrimas se cambian por sonrisas y los deseos se
                 guardan en frascos de luz. Pasa, que la magia ya empezó.
               </p>
 
               <div className="ms-hero__actions">
                 <a className="ms-button ms-button--primary" href="#carta">
-                  Entrar a la tienda
+                  Carta
                   <ArrowIcon />
                 </a>
                 <a className="ms-button ms-button--ghost" href="#playlist">
@@ -238,16 +243,14 @@ export default function App() {
 
         <div className="ms-marquee" aria-hidden="true">
           <div className="ms-marquee__track">
-            {[0, 1].map((copy) => (
-              <div className="ms-marquee__group" key={copy}>
-                {marqueeItems.map((item) => (
-                  <span className="ms-marquee__item" key={`${copy}-${item}`}>
-                    {item}
-                    <span className="ms-marquee__star">✦</span>
-                  </span>
-                ))}
-              </div>
-            ))}
+            <div className="ms-marquee__group">
+              {marqueeItems.map((item) => (
+                <span className="ms-marquee__item" key={item}>
+                  {item}
+                  <span className="ms-marquee__star">✦</span>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -327,8 +330,7 @@ export default function App() {
                   favorita de una canción de BTS.
                 </p>
                 <p>
-                  Así que cierra los ojos un segundo, pide algo enorme y recuerda la frase que nos gusta: muéstrame, y
-                  yo te muestro.
+                  Así que cierra los ojos un segundo y pide algo enorme.
                 </p>
                 <p className="ms-paper__wish">Feliz cumpleaños, Decsy.</p>
               </div>
@@ -361,17 +363,29 @@ export default function App() {
               <em>un truco de magia.</em>
             </h2>
             <p className="ms-lead">
-              Esta es la banda sonora de la tienda: Dynamite, Epiphany, Come Over, Super Tuna y Your Eyes Tell. Cada una
-              guarda un pedacito de lo que quiero desearte.
+              Cinco canciones, cinco iniciales. Dynamite, Epiphany, Come Over, Super Tuna y Your Eyes Tell forman,
+              letra a letra, tu nombre: <strong className="ms-store__spell">D·E·C·S·Y</strong>.
             </p>
+          </Reveal>
+
+          <Reveal className="ms-decsy">
+            <div className="ms-decsy__row">
+              {tracks.map((track) => (
+                <div className="ms-decsy__col" key={track.title}>
+                  <span className="ms-decsy__letter">{track.initial}</span>
+                  <span className="ms-decsy__song">{track.title}</span>
+                </div>
+              ))}
+            </div>
+            <span className="ms-decsy__caption">D · E · C · S · Y — las iniciales de tu nombre</span>
           </Reveal>
 
           <div className="ms-tracks">
             {tracks.map((track, index) => (
               <Reveal className="ms-track" delay={index * 70} key={track.title}>
-                <span className="ms-track__num">{track.number}</span>
+                <span className="ms-track__letter" aria-hidden="true">{track.initial}</span>
                 <div className="ms-track__body">
-                  <span className="ms-track__tag">{track.tag}</span>
+                  <span className="ms-track__tag">{track.number} · {track.tag}</span>
                   <h3 className="ms-track__title">{track.title}</h3>
                   <p className="ms-track__text">{track.text}</p>
                   <span className="ms-track__line">“{track.line}”</span>
